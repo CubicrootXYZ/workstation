@@ -72,25 +72,24 @@ alias hub-apply-demodata='uv run task manage reset_db --noinput --close-sessions
 alias hub-apply-seed='uv run task manage create_conference seed --force --enable-features'
 
 hub-tests() {
-  (cd src/ && coverage run ./manage.py test $1 -v 2 --failfast)
+  uv run tox -e django-test
 }
 hub-tests-core() {
-  (cd src/ && coverage run ./manage.py test core.tests$1 -v 2 --failfast)
+  uv run tox -e django-test -- core.tests
 }
 hub-tests-api() {
-  (cd src/ && coverage run ./manage.py test api.tests$1 -v 2 --failfast)
-}
+  uv run tox -e django-test -- api.tests}
 hub-tests-apiv2() {
-  (cd src/ && coverage run ./manage.py test apiv2.tests$1 -v 2 --failfast)
+  uv run tox -e django-test -- apiv2.tests
 }
 hub-tests-apiintegrations() {
-  (cd src/ && coverage run ./manage.py test apiintegrations.tests$1 -v 2 --failfast)
+  uv run tox -e django-test -- apiintegrations.tests
 }
 hub-tests-plainui() {
-  (cd src/ && coverage run ./manage.py test plainui.tests$1 -v 2 --failfast)
+  uv run tox -e django-test -- plainui.tests
 }
 hub-tests-backoffice() {
-  (cd src/ && coverage run ./manage.py test backoffice.tests$1 -v 2 --failfast)
+  uv run tox -e django-test -- backoffice.tests
 }
 {% endif %}
 
