@@ -23,6 +23,10 @@
   template:
     src: "gpg.conf.j2"
     dest: "{{ user_home_directory }}/.gnupg/gpg.conf"
+- name: Template gpg-agent config
+  template:
+    src: "gpg-agent.conf.j2"
+    dest: "{{ user_home_directory }}/.gnupg/gpg-agent.conf"
 - name: Template gnome keyring ssh desktop file
   template:
     src: "gnome-keyring-ssh.desktop.j2"
